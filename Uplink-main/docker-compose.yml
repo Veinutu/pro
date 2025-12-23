@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      - DATABASE_URL=postgres://user:pass@db:5432/uplink?sslmode=disable
+      - JWT_SECRET=secret
+    depends_on: [db]
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: uplink
+    volumes:
+      - ./backend/migrations:/docker-entrypoint-initdb.d
